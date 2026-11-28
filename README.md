@@ -8,7 +8,7 @@
 ![Plotly](https://img.shields.io/badge/Plotly-Interactive%20Charts-3F4F75?logo=plotly&logoColor=white)
 ![Pandas](https://img.shields.io/badge/Pandas-Data%20Analysis-150458?logo=pandas&logoColor=white)
  
-> **🔗 Live dashboard:** [https://YOUR-STREAMLIT-APP-URL.streamlit.app](https://YOUR-STREAMLIT-APP-URL.streamlit.app)
+> **🔗 Live dashboard:** [https://YOUR-STREAMLIT-APP-URL.streamlit.app]([https://YOUR-STREAMLIT-APP-URL.streamlit.app](https://hotel-booking-cancellation-analysis-2dyrpaxxn4ucuas3sxazct.streamlit.app/))
  
 An end-to-end data visualization project that acts as a data analyst for a hotel company. It cleans a large real-world booking dataset, explores **what drives guests to book and what drives them to cancel**, and packages the findings into an interactive, dark-themed Streamlit dashboard with business recommendations a non-technical hotel manager can act on.
  
