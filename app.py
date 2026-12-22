@@ -458,6 +458,3 @@ are considerably more likely to fall through than bookings made in the final day
         )
 
 st.markdown('<div class="footnote">Hotel Business Intelligence Dashboard · Dataset: 2017–2019 bookings · Built for the Data Visualization project brief</div>', unsafe_allow_html=True)
-        )
-
-st.markdown('<div class="footnote">Hotel Business Intelligence Dashboard · Dataset: 2017–2019 bookings · Built for the Data Visualization project brief</div>', unsafe_allow_html=True)
