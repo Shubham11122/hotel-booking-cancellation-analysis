@@ -15,206 +15,39 @@ st.set_page_config(
 )
 
 # ----------------------------------------------------------------------------
-# CUSTOM CSS — "Midnight Concierge" theme
+# CUSTOM CSS — light high-contrast theme
 # ----------------------------------------------------------------------------
 CUSTOM_CSS = """
 <style>
-@import url('https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,500;9..144,600;9..144,700&family=Inter:wght@300;400;500;600;700&display=swap');
-
-:root{
-    --bg-0:#0b0e14;
-    --bg-1:#11151d;
-    --bg-2:#161b26;
-    --card:#141924;
-    --card-border:#242c3d;
-    --gold:#d4af6a;
-    --gold-soft:#e8cf9c;
-    --teal:#5cc8b8;
-    --rose:#e08a8a;
-    --text-0:#f2eee6;
-    --text-1:#b7bdca;
-    --text-2:#7c8496;
-}
-
-html, body, [class*="css"]  {
-    font-family: 'Inter', sans-serif;
-}
-
-.stApp{
-    background:
-        radial-gradient(circle at 15% 0%, rgba(212,175,106,0.07), transparent 45%),
-        radial-gradient(circle at 85% 20%, rgba(92,200,184,0.06), transparent 40%),
-        linear-gradient(180deg, var(--bg-0) 0%, var(--bg-1) 100%);
-    color: var(--text-0);
-}
-
-/* Sidebar */
-section[data-testid="stSidebar"]{
-    background: linear-gradient(180deg, #0d1017 0%, #10141d 100%);
-    border-right: 1px solid var(--card-border);
-}
-section[data-testid="stSidebar"] * { color: var(--text-1); }
-section[data-testid="stSidebar"] h1, section[data-testid="stSidebar"] h2, section[data-testid="stSidebar"] h3{
-    color: var(--gold-soft) !important;
-}
-
-/* Headings */
-h1, h2, h3 {
-    font-family: 'Fraunces', serif !important;
-    color: var(--text-0) !important;
-    letter-spacing: 0.2px;
-}
-h1 { font-weight: 600 !important; }
-h2, h3 { font-weight: 500 !important; }
-
-p, li, span, label, div { color: var(--text-1); }
-
-/* Hero banner */
-.hero{
-    padding: 2.4rem 2.6rem;
-    border-radius: 18px;
-    background: linear-gradient(120deg, rgba(212,175,106,0.14), rgba(92,200,184,0.07));
-    border: 1px solid var(--card-border);
-    margin-bottom: 1.6rem;
-    position: relative;
-    overflow: hidden;
-}
-.hero::after{
-    content:"";
-    position:absolute; top:-40%; right:-10%;
-    width:320px; height:320px;
-    background: radial-gradient(circle, rgba(212,175,106,0.18), transparent 70%);
-    pointer-events:none;
-}
-.hero-eyebrow{
-    text-transform: uppercase;
-    letter-spacing: 3px;
-    font-size: 0.72rem;
-    color: var(--gold);
-    font-weight: 600;
-    margin-bottom: 0.6rem;
-}
-.hero-title{
-    font-family:'Fraunces', serif;
-    font-size: 2.3rem;
-    font-weight: 600;
-    color: var(--text-0);
-    margin: 0 0 0.5rem 0;
-    line-height: 1.15;
-}
-.hero-sub{
-    font-size: 1rem;
-    color: var(--text-1);
-    max-width: 640px;
-    line-height: 1.5;
-}
-
-/* KPI cards */
-.kpi-card{
-    background: linear-gradient(160deg, var(--card) 0%, #10141d 100%);
-    border: 1px solid var(--card-border);
-    border-radius: 14px;
-    padding: 1.2rem 1.3rem;
-    height: 100%;
-    transition: border-color 0.2s ease, transform 0.2s ease;
-}
-.kpi-card:hover{ border-color: rgba(212,175,106,0.4); transform: translateY(-2px); }
-.kpi-label{
-    text-transform: uppercase;
-    letter-spacing: 1.5px;
-    font-size: 0.68rem;
-    color: var(--text-2);
-    font-weight: 600;
-    margin-bottom: 0.5rem;
-}
-.kpi-value{
-    font-family:'Fraunces', serif;
-    font-size: 1.9rem;
-    font-weight: 600;
-    color: var(--gold-soft);
-    line-height: 1.1;
-}
-.kpi-delta{
-    font-size: 0.78rem;
-    color: var(--teal);
-    margin-top: 0.35rem;
-}
-.kpi-delta.neg{ color: var(--rose); }
-
-/* Section header */
-.section-tag{
-    display:inline-block;
-    text-transform: uppercase;
-    letter-spacing: 2.5px;
-    font-size: 0.7rem;
-    font-weight: 700;
-    color: var(--teal);
-    background: rgba(92,200,184,0.08);
-    border: 1px solid rgba(92,200,184,0.25);
-    border-radius: 30px;
-    padding: 0.28rem 0.8rem;
-    margin-bottom: 0.6rem;
-}
-
-/* Insight box */
-.insight-box{
-    background: rgba(212,175,106,0.06);
-    border-left: 3px solid var(--gold);
-    border-radius: 8px;
-    padding: 0.95rem 1.2rem;
-    margin: 0.9rem 0 1.4rem 0;
-    font-size: 0.92rem;
-    color: var(--text-0);
-    line-height: 1.55;
-}
-.insight-box b{ color: var(--gold-soft); }
-
-/* Recommendation card */
-.rec-card{
-    background: var(--card);
-    border: 1px solid var(--card-border);
-    border-left: 3px solid var(--teal);
-    border-radius: 10px;
-    padding: 1.1rem 1.3rem;
-    margin-bottom: 0.9rem;
-}
-.rec-num{
-    font-family:'Fraunces', serif;
-    color: var(--teal);
-    font-size: 1.3rem;
-    font-weight: 600;
-    margin-right: 0.4rem;
-}
-.rec-title{ color: var(--text-0); font-weight: 600; font-size: 0.98rem; }
-.rec-body{ color: var(--text-1); font-size: 0.88rem; margin-top: 0.3rem; line-height: 1.5;}
-
-hr{ border-color: var(--card-border) !important; }
-
-/* Dataframe */
-[data-testid="stDataFrame"]{ border-radius: 10px; overflow:hidden; border:1px solid var(--card-border);}
-
-/* Tabs */
-button[data-baseweb="tab"]{
-    color: var(--text-2) !important;
-    font-weight: 500;
-}
-button[data-baseweb="tab"][aria-selected="true"]{
-    color: var(--gold-soft) !important;
-}
-div[data-baseweb="tab-highlight"]{ background-color: var(--gold) !important; }
-div[data-baseweb="tab-border"]{ background-color: var(--card-border) !important; }
-
-/* Metric widget fallback */
-[data-testid="stMetricValue"]{ color: var(--gold-soft); font-family:'Fraunces', serif; }
-
-footer, #MainMenu {visibility: hidden;}
-
-.footnote{
-    color: var(--text-2);
-    font-size: 0.78rem;
-    text-align:center;
-    padding: 1.5rem 0 0.5rem 0;
-}
+@import url('https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap');
+html, body, .stApp, h1, h2, h3, h4, h5, p, li, label { font-family:'Manrope',sans-serif !important; }
+.stApp { background:#F5F7FA; color:#14213D; }
+header[data-testid="stHeader"] { background:#F5F7FA; }
+.block-container { max-width:1320px; }
+section[data-testid="stSidebar"] { background:#FFFFFF; border-right:1px solid #D8DEE9; }
+h1,h2,h3,h4,h5 { color:#14213D !important; }
+.hero { background:#14213D; border-radius:16px; padding:2rem 2.4rem; margin-bottom:1.2rem; }
+.hero .hero-eyebrow { color:#7FDBCB; font-weight:700; margin-bottom:.4rem; }
+.hero .hero-title { color:#FFFFFF; font-size:2.2rem; font-weight:800; line-height:1.2; }
+.hero .hero-sub { color:#E3E9F3; max-width:720px; margin-top:.5rem; line-height:1.6; }
+.kpi-card { background:#FFFFFF; border:1px solid #D8DEE9; border-top:4px solid #14213D; border-radius:10px; padding:1rem 1.1rem; min-height:128px; }
+.kpi-label { color:#4A5568; font-size:.85rem; font-weight:600; }
+.kpi-value { color:#14213D; font-size:1.8rem; font-weight:800; }
+.kpi-delta { color:#4A5568; font-size:.8rem; }
+.section-tag { color:#0F766E; font-weight:700; font-size:.9rem; }
+.insight-box { background:#E6F4F1; border-left:5px solid #0F766E; border-radius:8px; padding:1rem 1.2rem; margin:.8rem 0 1.4rem; color:#14213D; line-height:1.6; }
+.rec-card { background:#FFFFFF; border:1px solid #D8DEE9; border-radius:10px; padding:1.1rem 1.3rem; margin-bottom:.8rem; }
+.rec-num { color:#0F766E; font-weight:800; margin-right:.6rem; }
+.rec-title { color:#14213D; font-weight:700; }
+.rec-body { color:#2D3748; margin-top:.35rem; line-height:1.6; }
+div[data-baseweb="tab-list"] { gap:.5rem; }
+button[data-baseweb="tab"] { background:#FFFFFF; border:1px solid #D8DEE9; border-radius:8px; padding:0 1rem; }
+button[data-baseweb="tab"] p { color:#14213D !important; font-weight:700; }
+button[data-baseweb="tab"][aria-selected="true"] { background:#14213D; border-color:#14213D; }
+button[data-baseweb="tab"][aria-selected="true"] p { color:#FFFFFF !important; }
+div[data-baseweb="tab-highlight"], div[data-baseweb="tab-border"] { display:none; }
+div[data-testid="stPlotlyChart"] { background:#FFFFFF; outline:1px solid #D8DEE9; border-radius:8px; }
+.footnote { color:#4A5568; font-size:.8rem; text-align:center; padding:1.5rem 0; }
 </style>
 """
 st.markdown(CUSTOM_CSS, unsafe_allow_html=True)
@@ -222,33 +55,27 @@ st.markdown(CUSTOM_CSS, unsafe_allow_html=True)
 # ----------------------------------------------------------------------------
 # PLOTLY THEME HELPERS
 # ----------------------------------------------------------------------------
-PALETTE = {
-    "gold": "#d4af6a",
-    "teal": "#5cc8b8",
-    "rose": "#e08a8a",
-    "text": "#f2eee6",
-    "grid": "#242c3d",
-    "bg": "rgba(0,0,0,0)",
-}
-HOTEL_COLORS = {"City Hotel": "#5cc8b8", "Resort Hotel": "#d4af6a"}
-CANCEL_COLORS = {"Canceled": "#e08a8a", "Checked Out": "#5cc8b8"}
+PALETTE = {"text": "#14213D", "grid": "#E2E8F0", "bg": "#FFFFFF"}
+HOTEL_COLORS = {"City Hotel": "#0F766E", "Resort Hotel": "#D9660B"}
+CANCEL_COLORS = {"Canceled": "#B42318", "Checked Out": "#0F766E"}
 
 def style_fig(fig, height=440, legend=True):
     fig.update_layout(
         paper_bgcolor=PALETTE["bg"],
         plot_bgcolor=PALETTE["bg"],
-        font=dict(family="Inter, sans-serif", color=PALETTE["text"], size=13),
-        title_font=dict(family="Fraunces, serif", size=18, color="#f2eee6"),
+        font=dict(family="Manrope, sans-serif", color=PALETTE["text"], size=13),
+        title_font=dict(family="Manrope, sans-serif", size=17, color="#14213D"),
         height=height,
-        margin=dict(l=10, r=10, t=60, b=10),
+        margin=dict(l=60, r=24, t=95, b=65),
         legend=dict(
-            orientation="h", yanchor="bottom", y=1.02, xanchor="left", x=0,
+            orientation="h", yanchor="bottom", y=1.02, xanchor="right", x=1, title_text="",
             bgcolor="rgba(0,0,0,0)"
         ) if legend else dict(),
-        hoverlabel=dict(bgcolor="#161b26", font_color="#f2eee6", bordercolor="#242c3d"),
+        hoverlabel=dict(bgcolor="#14213D", font_color="#FFFFFF"),
     )
-    fig.update_xaxes(showgrid=True, gridcolor=PALETTE["grid"], zeroline=False, linecolor=PALETTE["grid"])
-    fig.update_yaxes(showgrid=True, gridcolor=PALETTE["grid"], zeroline=False, linecolor=PALETTE["grid"])
+    fig.update_layout(title_x=0.02)
+    fig.update_xaxes(automargin=True, showgrid=False, gridcolor=PALETTE["grid"], zeroline=False, linecolor=PALETTE["grid"])
+    fig.update_yaxes(automargin=True, rangemode="tozero", showgrid=True, gridcolor=PALETTE["grid"], zeroline=False, linecolor=PALETTE["grid"])
     return fig
 
 def kpi(label, value, delta=None, delta_neg=False):
@@ -377,12 +204,13 @@ tab1, tab2, tab3, tab4 = st.tabs([
 # ============================================================================
 with tab1:
     section_tag("Business Question 1")
+    st.caption("Charts follow the sidebar filters. Written findings describe the full dataset.")
     st.markdown("#### Which hotel type do customers book most often, and when?")
 
     left, right = st.columns([0.9, 1.6], gap="large")
 
     with left:
-        share = df["hotel"].value_counts().reset_index()
+        share = fdf["hotel"].value_counts().reset_index()
         share.columns = ["hotel", "count"]
         fig_pie = px.pie(
             share, names="hotel", values="count", hole=0.58,
@@ -390,14 +218,14 @@ with tab1:
         )
         fig_pie.update_traces(
             textinfo="percent+label", textfont_size=13,
-            marker=dict(line=dict(color="#0b0e14", width=2))
+            marker=dict(line=dict(color="#FFFFFF", width=2))
         )
         fig_pie.update_layout(title="Share of Bookings by Hotel Type", showlegend=False)
-        st.plotly_chart(style_fig(fig_pie, height=380), use_container_width=True)
+        st.plotly_chart(style_fig(fig_pie, height=380), use_container_width=True, theme=None)
 
     with right:
         monthly = (
-            df.groupby(["arrival_date_year", "arrival_date_month", "hotel"], observed=True)
+            fdf.groupby(["arrival_date_year", "arrival_date_month", "hotel"], observed=True)
             .size().groupby(["arrival_date_month", "hotel"], observed=True)
             .mean().reset_index(name="bookings")
         )
@@ -408,9 +236,9 @@ with tab1:
         )
         fig_month.update_layout(title="Average Monthly Bookings by Hotel Type", xaxis_title="", yaxis_title="Bookings")
         fig_month.update_traces(line=dict(width=3), marker=dict(size=7))
-        st.plotly_chart(style_fig(fig_month, height=380), use_container_width=True)
+        st.plotly_chart(style_fig(fig_month, height=380), use_container_width=True, theme=None)
 
-    city_share = df["hotel"].value_counts(normalize=True) * 100
+    city_share = fdf["hotel"].value_counts(normalize=True) * 100
     top_month = monthly.loc[monthly.groupby("hotel")["bookings"].idxmax()]
     low_month = monthly.loc[monthly.groupby("hotel")["bookings"].idxmin()]
 
@@ -445,7 +273,7 @@ with tab2:
     section_tag("Business Question 2")
     st.markdown("#### Does length of stay affect the cancellation rate?")
 
-    cxr = df.groupby("hotel")["is_canceled"].mean().reset_index()
+    cxr = fdf.groupby("hotel")["is_canceled"].mean().reset_index()
     cxr["is_canceled"] = cxr["is_canceled"] * 100
 
     left, right = st.columns([0.8, 1.7], gap="large")
@@ -457,11 +285,11 @@ with tab2:
         fig_bar.update_traces(textposition="outside", textfont_size=13)
         fig_bar.update_layout(title="Overall Cancellation Rate by Hotel Type", showlegend=False,
                                yaxis_title="Cancellation Rate (%)", xaxis_title="")
-        st.plotly_chart(style_fig(fig_bar, height=380), use_container_width=True)
+        st.plotly_chart(style_fig(fig_bar, height=380), use_container_width=True, theme=None)
 
     with right:
         stay_cxr = (
-            df[df["total_stay_nights"] <= 14]
+            fdf[fdf["total_stay_nights"] <= 14]
             .groupby(["stay_bucket", "hotel"], observed=True)["is_canceled"]
             .mean().reset_index()
         )
@@ -475,10 +303,11 @@ with tab2:
         fig_stay.update_traces(line=dict(width=3), marker=dict(size=8))
         fig_stay.update_layout(title="Cancellation Rate vs. Length of Stay", xaxis_title="Total Stay Length",
                                 yaxis_title="Cancellation Rate (%)")
-        st.plotly_chart(style_fig(fig_stay, height=380), use_container_width=True)
+        st.plotly_chart(style_fig(fig_stay, height=380), use_container_width=True, theme=None)
 
-    city_rate = cxr.loc[cxr["hotel"] == "City Hotel", "is_canceled"].values[0]
-    resort_rate = cxr.loc[cxr["hotel"] == "Resort Hotel", "is_canceled"].values[0]
+    all_rates = df.groupby("hotel")["is_canceled"].mean() * 100
+    city_rate = all_rates["City Hotel"]
+    resort_rate = all_rates["Resort Hotel"]
 
     insight(
         f"<b>City Hotel</b> bookings cancel at <b>{city_rate:.1f}%</b> versus <b>{resort_rate:.1f}%</b> for Resort Hotel. "
@@ -512,7 +341,7 @@ with tab3:
     st.markdown("#### Does booking lead time affect the cancellation rate?")
 
     lead_cxr = (
-        df.groupby(["lead_time_bucket", "hotel"], observed=True)["is_canceled"]
+        fdf.groupby(["lead_time_bucket", "hotel"], observed=True)["is_canceled"]
         .mean().reset_index()
     )
     lead_cxr["is_canceled"] = lead_cxr["is_canceled"] * 100
@@ -526,10 +355,10 @@ with tab3:
     fig_lead.update_traces(textposition="outside", textfont_size=11)
     fig_lead.update_layout(title="Cancellation Rate by Lead-Time Bucket", xaxis_title="Lead Time (booking → arrival)",
                             yaxis_title="Cancellation Rate (%)")
-    st.plotly_chart(style_fig(fig_lead, height=420), use_container_width=True)
+    st.plotly_chart(style_fig(fig_lead, height=420), use_container_width=True, theme=None)
 
     scatter = (
-        df.groupby(["lead_time", "hotel"], observed=True)["is_canceled"]
+        fdf.groupby(["lead_time", "hotel"], observed=True)["is_canceled"]
         .mean().reset_index()
     )
     # Smooth trend line via rolling mean (avoids needing the statsmodels package)
@@ -555,10 +384,11 @@ with tab3:
     fig_scatter.update_layout(title="Cancellation Probability vs. Exact Lead Time (with trend)",
                                xaxis_title="Lead Time (days)", yaxis_title="Cancellation Rate")
     fig_scatter.update_yaxes(tickformat=".0%")
-    st.plotly_chart(style_fig(fig_scatter, height=380), use_container_width=True)
+    st.plotly_chart(style_fig(fig_scatter, height=380), use_container_width=True, theme=None)
 
-    low_bucket = lead_cxr.loc[lead_cxr["is_canceled"].idxmin()]
-    high_bucket = lead_cxr.loc[lead_cxr["is_canceled"].idxmax()]
+    all_lead = (df.groupby(["lead_time_bucket", "hotel"], observed=True)["is_canceled"].mean() * 100).reset_index()
+    low_bucket = all_lead.loc[all_lead["is_canceled"].idxmin()]
+    high_bucket = all_lead.loc[all_lead["is_canceled"].idxmax()]
 
     insight(
         f"Cancellation risk is lowest for bookings made <b>{low_bucket['lead_time_bucket']}</b> before arrival "
@@ -625,6 +455,9 @@ are considerably more likely to fall through than bookings made in the final day
             fdf[["hotel", "arrival_date", "lead_time", "total_stay_nights", "adr",
                  "is_canceled", "market_segment", "customer_type", "city"]].head(500),
             use_container_width=True, height=350,
+        )
+
+st.markdown('<div class="footnote">Hotel Business Intelligence Dashboard · Dataset: 2017–2019 bookings · Built for the Data Visualization project brief</div>', unsafe_allow_html=True)
         )
 
 st.markdown('<div class="footnote">Hotel Business Intelligence Dashboard · Dataset: 2017–2019 bookings · Built for the Data Visualization project brief</div>', unsafe_allow_html=True)
